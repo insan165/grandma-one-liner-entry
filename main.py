@@ -14,7 +14,9 @@ LINE = (
 
 
 def main() -> None:
-    assert "\n" not in LINE
+    # Competition gate: exactly one line, 1-120 characters, real text.
+    assert "\n" not in LINE and "\r" not in LINE
+    assert LINE == LINE.strip() and LINE.strip()
     assert 1 <= len(LINE) <= 120, len(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
